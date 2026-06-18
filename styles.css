@@ -1,0 +1,281 @@
+:root {
+    --bg-dark: #060608;
+    --card-bg: rgba(18, 18, 24, 0.7);
+    --accent-neon: #00ffcc; /* Cian Eléctrico */
+    --accent-purple: #7000ff; /* Púrpura Intenso */
+    --text-light: #ffffff;
+    --text-muted: #94a3b8;
+    --border-glow: rgba(0, 255, 204, 0.15);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Space Grotesk', sans-serif;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-light);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Esferas de luz difuminadas al fondo */
+.bg-glow {
+    position: fixed;
+    top: -150px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(112,0,255,0.15) 0%, rgba(0,255,204,0.05) 50%, transparent 100%);
+    z-index: -1;
+    pointer-events: none;
+    filter: blur(80px);
+}
+
+/* Header & Logo Brutalista */
+header {
+    text-align: center;
+    padding: 50px 20px 30px;
+    background: rgba(6, 6, 8, 0.8);
+    backdrop-filter: blur(20px);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.logo {
+    font-family: 'Syne', sans-serif;
+    font-size: 3rem;
+    font-weight: 800;
+    letter-spacing: -1px;
+    margin-bottom: 25px;
+    background: linear-gradient(90deg, #fff, var(--text-muted));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.logo span {
+    -webkit-text-fill-color: initial;
+    color: var(--accent-neon);
+    text-shadow: 0 0 15px var(--accent-neon);
+}
+
+/* Botones de Categorías Estilo Píldora Cyber */
+.categories {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    overflow-x: auto;
+    padding: 5px;
+}
+.categories::-webkit-scrollbar { display: none; }
+
+.cat-btn {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: var(--text-muted);
+    padding: 10px 24px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.cat-btn:hover, .cat-btn.active {
+    color: #000;
+    background: var(--accent-neon);
+    border-color: var(--accent-neon);
+    box-shadow: 0 0 25px rgba(0, 255, 204, 0.4);
+    transform: translateY(-2px);
+}
+
+/* Grid del Menú */
+.menu-container {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 0 25px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 25px;
+}
+
+/* Tarjetas abstractas y llamativas */
+.menu-item {
+    background: var(--card-bg);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 24px;
+    padding: 30px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Efecto de borde iluminado al pasar el mouse */
+.menu-item::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(135deg, var(--accent-neon), var(--accent-purple));
+    opacity: 0;
+    z-index: -1;
+    transition: opacity 0.4s ease;
+}
+
+.menu-item:hover {
+    transform: translateY(-5px) scale(1.02);
+    border-color: var(--accent-neon);
+    box-shadow: 0 20px 40px rgba(0, 255, 204, 0.05), inset 0 0 15px var(--border-glow);
+}
+
+/* Indicador de categoría visual en la tarjeta */
+.item-tag {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--accent-neon);
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+.menu-item h3 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    letter-spacing: -0.5px;
+}
+
+.menu-item p {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+.item-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.price {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #fff;
+    background: linear-gradient(90deg, #fff, var(--accent-neon));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.plus-icon {
+    width: 35px;
+    height: 35px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.2rem;
+    transition: all 0.3s;
+}
+
+.menu-item:hover .plus-icon {
+    background: var(--text-light);
+    color: #000;
+    transform: rotate(90deg);
+}
+
+/* Modal Neon Sin Imagen */
+.modal {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(4, 4, 6, 0.9);
+    backdrop-filter: blur(15px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+    z-index: 1000;
+}
+
+.modal.active { opacity: 1; pointer-events: auto; }
+
+.modal-content {
+    background: #0d0d12;
+    border: 1px solid var(--accent-neon);
+    box-shadow: 0 0 50px rgba(0, 255, 204, 0.15);
+    width: 90%;
+    max-width: 500px;
+    border-radius: 28px;
+    position: relative;
+    transform: translateY(30px);
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.modal.active .modal-content { transform: translateY(0); }
+
+.close-btn {
+    position: absolute;
+    top: 20px; right: 25px;
+    font-size: 2rem;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: color 0.2s;
+}
+.close-btn:hover { color: #fff; }
+
+.modal-info { padding: 40px; }
+
+.modal-badge {
+    background: linear-gradient(90deg, var(--accent-purple), transparent);
+    padding: 4px 12px;
+    border-left: 3px solid var(--accent-neon);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    font-weight: 700;
+    margin-bottom: 20px;
+    display: inline-block;
+}
+
+.modal-info h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 2.2rem;
+    margin-bottom: 15px;
+}
+
+.modal-info p {
+    color: var(--text-muted);
+    font-size: 1rem;
+    line-height: 1.7;
+    margin-bottom: 30px;
+}
+
+.modal-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.order-btn {
+    background: var(--text-light);
+    color: #000;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.order-btn:hover {
+    background: var(--accent-neon);
+    box-shadow: 0 0 15px var(--accent-neon);
+}

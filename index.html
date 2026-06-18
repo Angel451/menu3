@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neon Bistro | Menú Digital</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="bg-glow"></div>
+
+    <header>
+        <div class="logo">BISTRO<span>X</span></div>
+        <nav class="categories">
+            <button class="cat-btn active" data-category="todos">Todos</button>
+            <button class="cat-btn" data-category="cafe">Café</button>
+            <button class="cat-btn" data-category="postres">Postres</button>
+            <button class="cat-btn" data-category="comidas">Comidas</button>
+        </nav>
+    </header>
+
+    <main class="menu-container" id="menu-grid">
+        </main>
+
+    <div class="modal" id="details-modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <div class="modal-info">
+                <div class="modal-badge" id="modal-badge">Recomendado</div>
+                <h2 id="modal-title"></h2>
+                <p id="modal-desc"></p>
+                <div class="modal-footer">
+                    <span id="modal-price" class="price"></span>
+                    <button class="order-btn">Ordenar ahora</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
